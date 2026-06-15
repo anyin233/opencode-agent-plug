@@ -1,0 +1,58 @@
+{
+  "name": "opencode-workflow",
+  "version": "0.1.0",
+  "description": "Standalone OpenCode workflow MCP server for same-workspace agent orchestration.",
+  "author": {
+    "name": "OpenCode Workflow"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": {
+    "opencode-workflow": {
+      "type": "local",
+      "command": [
+        "opencode-workflow-mcp"
+      ],
+      "env": {
+        "OPENCODE_WORKFLOW_STATE_DIR": "${OPENCODE_WORKFLOW_STATE_DIR:-/tmp/opencode-workflow}",
+        "OPENCODE_WORKFLOW_BASE_URL": "${OPENCODE_WORKFLOW_BASE_URL:-http://127.0.0.1:4096}"
+      }
+    }
+  },
+  "toolNames": [
+    "opencode.agents.discover",
+    "workflow.bootstrapSameWorkspace",
+    "workflow.create",
+    "workflow.approve",
+    "workflow.status",
+    "workflow.pause",
+    "workflow.resume",
+    "workflow.stop",
+    "workflow.restartPhase",
+    "opencode.session.start",
+    "opencode.session.result",
+    "opencode.session.cancel",
+    "workspace.snapshot.create",
+    "workspace.ownership.audit",
+    "workspace.lease.escalate",
+    "workspace.repairGate",
+    "reviews.runReadOnly",
+    "verification.record",
+    "workflow.report"
+  ],
+  "interface": {
+    "displayName": "OpenCode Workflow",
+    "shortDescription": "Run the verified OpenCode workflow MCP server from Codex.",
+    "longDescription": "Provides a package-local MCP server and skill instructions for OpenCode same-workspace workflow orchestration.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Use the OpenCode workflow MCP server for same-workspace orchestration."
+    ],
+    "brandColor": "#111827"
+  }
+}

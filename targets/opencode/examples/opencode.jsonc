@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "opencode-workflow": {
+      "type": "local",
+      "command": ["opencode-workflow-mcp"],
+      "enabled": true,
+      "environment": {
+        "OPENCODE_WORKFLOW_STATE_DIR": "${OPENCODE_WORKFLOW_STATE_DIR:-/tmp/opencode-workflow}",
+        "OPENCODE_WORKFLOW_BASE_URL": "${OPENCODE_WORKFLOW_BASE_URL:-http://127.0.0.1:4096}"
+      }
+    }
+  }
+}
