@@ -1,0 +1,8 @@
+node_modules/
+.bun/
+dist/
+.env
+*.log
+task_plan.md
+findings.md
+progress.md

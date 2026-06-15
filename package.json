@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "opencode-agent-plug",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": {
+    "opencode-workflow-mcp": "./src/bin/opencode-workflow-mcp.ts"
+  },
+  "scripts": {
+    "opencode-workflow-mcp": "bun src/bin/opencode-workflow-mcp.ts",
+    "typecheck": "tsc --noEmit",
+    "test:package": "bun test test/package-layout.test.ts test/artifact-validation.test.ts",
+    "test:workflow": "bun test test/workflow-standalone.test.ts",
+    "validate:json": "bun run scripts/validate-json.ts",
+    "validate:skills": "bun run scripts/validate-skills.ts",
+    "validate:forbidden": "bun run scripts/validate-forbidden.ts",
+    "validate:readme": "bun run scripts/validate-readme.ts",
+    "validate:targets": "bun run scripts/validate-targets.ts",
+    "validate": "bun run validate:json && bun run typecheck && bun run test:package && bun run test:workflow && bun run validate:skills && bun run validate:forbidden && bun run validate:readme && bun run validate:targets"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.4",
+    "typescript": "^5.9.3"
+  }
+}
